@@ -1,7 +1,7 @@
-From efdc7fccac68495b76291b812972c4b8d6c2145a Mon Sep 17 00:00:00 2001
+From c1c36f04d6243d5f092918374bcb83bd29bf4243 Mon Sep 17 00:00:00 2001
 From: Chawye Hsu <su+git@chawyehsu.com>
 Date: Thu, 16 Apr 2026 00:43:48 +0800
-Subject: [PATCH 11/17] win32: keycode pdcursesmod compat
+Subject: [PATCH 12/19] win32: keycode pdcursesmod compat
 
 Signed-off-by: Chawye Hsu <su+git@chawyehsu.com>
 ---
@@ -11,7 +11,7 @@ Signed-off-by: Chawye Hsu <su+git@chawyehsu.com>
  3 files changed, 65 insertions(+), 39 deletions(-)
 
 diff --git a/src/definitions.h b/src/definitions.h
-index 7fa372b..18cd28e 100644
+index 0a7728e..7dde3a0 100644
 --- a/src/definitions.h
 +++ b/src/definitions.h
 @@ -177,13 +177,13 @@
@@ -57,10 +57,10 @@ index 7fa372b..18cd28e 100644
  #define SHIFT_ALT_RIGHT  0x432
  #define SHIFT_ALT_UP     0x433
 diff --git a/src/global.c b/src/global.c
-index b93f035..8a6b985 100644
+index 06294f4..00c333a 100644
 --- a/src/global.c
 +++ b/src/global.c
-@@ -376,8 +376,28 @@ int keycode_from_string(const char *keystring)
+@@ -390,8 +390,28 @@ int keycode_from_string(const char *keystring)
  			return -1;
  	} else if (keystring[0] == 'M') {
  		if (keystring[1] == '-' && keystring[3] == '\0') {
@@ -91,20 +91,14 @@ index b93f035..8a6b985 100644
  			else
  				return keystring[2];
  		}
-@@ -1348,7 +1368,7 @@ void shortcut_init(void)
- 	add_to_sclist(MMAIN, "M-;", 0, run_macro, 0);
- 	add_to_sclist(MMAIN, "M-U", 0, do_undo, 0);
- 	add_to_sclist(MMAIN, "M-E", 0, do_redo, 0);
--	add_to_sclist(MMAIN, "M-Bsp", CONTROL_SHIFT_DELETE, chop_previous_word, 0);
-+	add_to_sclist(MMAIN, "M-Bsp", ALT_BKSP, chop_previous_word, 0);
- 	add_to_sclist(MMAIN, "Sh-^Del", CONTROL_SHIFT_DELETE, chop_previous_word, 0);
- 	add_to_sclist(MMAIN, "^Del", CONTROL_DELETE, chop_next_word, 0);
- 	add_to_sclist(MMAIN, "M-Del", ALT_DELETE, zap_text, 0);
+@@ -1474,1 +1494,1 @@ void shortcut_init(void)
+-	add_to_sclist(MMAIN, "M-Bsp", CONTROL_SHIFT_DELETE, chop_previous_word);
++	add_to_sclist(MMAIN, "M-Bsp", ALT_BKSP, chop_previous_word);
 diff --git a/src/winio.c b/src/winio.c
-index 42225df..7818a7b 100644
+index fde1524..0812267 100644
 --- a/src/winio.c
 +++ b/src/winio.c
-@@ -266,10 +266,13 @@ void read_keys_from(WINDOW *frame)
+@@ -261,10 +261,13 @@ void read_keys_from(WINDOW *frame)
  	if (!key_buffer)
  		reserve_space_for(capacity);
  
@@ -121,7 +115,7 @@ index 42225df..7818a7b 100644
  
  #ifndef NANO_TINY
  	/* Cancel the highlighting of a search match, if there still is one. */
-@@ -306,9 +309,12 @@ void read_keys_from(WINDOW *frame)
+@@ -301,9 +304,12 @@ void read_keys_from(WINDOW *frame)
  			break;
  
  		/* When the keystroke buffer is full, extend it. */
@@ -135,7 +129,7 @@ index 42225df..7818a7b 100644
  		key_buffer[waiting_codes++] = input;
  	}
  
-@@ -1020,6 +1026,7 @@ int parse_kbinput(WINDOW *frame)
+@@ -1015,6 +1021,7 @@ int parse_kbinput(WINDOW *frame)
  
  	/* Get one code from the input stream. */
  	keycode = get_input(frame);
@@ -143,7 +137,7 @@ index 42225df..7818a7b 100644
  
  	/* For an Esc, remember whether the last two arrived by themselves.
  	 * Then increment the counter, rolling around on three escapes. */
-@@ -1036,8 +1043,15 @@ int parse_kbinput(WINDOW *frame)
+@@ -1031,8 +1038,15 @@ int parse_kbinput(WINDOW *frame)
  		return ERR;
  
  	if (escapes == 0) {
@@ -160,16 +154,15 @@ index 42225df..7818a7b 100644
  			return keycode;
  	} else if (escapes == 1) {
  		escapes = 0;
-@@ -1204,27 +1218,24 @@ int parse_kbinput(WINDOW *frame)
+@@ -1195,26 +1209,23 @@ int parse_kbinput(WINDOW *frame)
  		return FOREIGN_SEQUENCE;
  #endif
  
 -#ifdef __linux__
--	/* When not running under X, check for the bare arrow keys whether
--	 * Shift/Ctrl/Alt are being held together with them. */
--	unsigned char modifiers = 6;
+-	unsigned char modifiers = 6;  /* Subcode for getting kernel's `shift_state`. */
 -
- 	/* Modifiers are: Alt (8), Ctrl (4), Shift (1). */
+-	/* When running on a VT, check whether Shift/Ctrl/Alt are being held.
+-	 * Modifiers are: Shift (1), Ctrl (4), and Alt (8). */
 -	if (on_a_vt && !mute_modifiers && ioctl(0, TIOCLINUX, &modifiers) >= 0) {
 +	if (!mute_modifiers) {
  #ifndef NANO_TINY
@@ -196,7 +189,7 @@ index 42225df..7818a7b 100644
  			switch (keycode) {
  				case KEY_UP:    return ALT_UP;
  				case KEY_DOWN:  return ALT_DOWN;
-@@ -1238,7 +1249,7 @@ int parse_kbinput(WINDOW *frame)
+@@ -1228,7 +1239,7 @@ int parse_kbinput(WINDOW *frame)
  		}
  #endif
  		/* Is Ctrl being held? */
@@ -205,7 +198,7 @@ index 42225df..7818a7b 100644
  			switch (keycode) {
  				case KEY_UP:    return CONTROL_UP;
  				case KEY_DOWN:  return CONTROL_DOWN;
-@@ -1248,10 +1259,12 @@ int parse_kbinput(WINDOW *frame)
+@@ -1238,10 +1249,12 @@ int parse_kbinput(WINDOW *frame)
  				case KEY_END:   return CONTROL_END;
  				case KEY_DC:    return CONTROL_DELETE;
  			}
@@ -219,14 +212,13 @@ index 42225df..7818a7b 100644
  			switch (keycode) {
  				case KEY_UP:    return KEY_PPAGE;
  				case KEY_DOWN:  return KEY_NPAGE;
-@@ -1261,7 +1274,6 @@ int parse_kbinput(WINDOW *frame)
+@@ -1251,7 +1264,6 @@ int parse_kbinput(WINDOW *frame)
  		}
  #endif
  	}
 -#endif /* __linux__ */
  
- 	/* Spurious codes from VTE -- see https://sv.gnu.org/bugs/?64578. */
- 	if (keycode == mousefocusin || keycode == mousefocusout)
+ 	switch (keycode) {
+ 		case KEY_SLEFT:
 -- 
 2.54.0.windows.1
-

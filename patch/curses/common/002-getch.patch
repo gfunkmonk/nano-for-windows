@@ -11,7 +11,7 @@
  /*man-start**************************************************************
 
  Function keys
-@@ -797,6 +797,23 @@ int wgetch(WINDOW *win)
+@@ -810,6 +810,23 @@ int wgetch(WINDOW *win)
          rval = _raw_wgetch(win);
          if( rval != ERR && (rval < 0 || rval > 127)
                    && !PDC_is_function_key( rval))
@@ -35,7 +35,7 @@
          {
              wchar_t c[2];
 
-@@ -811,6 +834,7 @@ int wgetch(WINDOW *win)
+@@ -824,6 +845,7 @@ int wgetch(WINDOW *win)
              else     /* successfully converted to multi-byte string */
                  rval = wgetch( win);
          }

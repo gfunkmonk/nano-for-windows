@@ -1,7 +1,7 @@
 --- a/curses/pdcurses/addch.c   2026-05-26 01:45:38.868322267 -0400
 +++ b/curses/pdcurses/addch.c   2026-05-26 01:48:21.478321199 -0400
-@@ -535,10 +535,51 @@
-
+@@ -549,11 +549,52 @@
+     }
      if( x || y)
      {
 +        const bool is_zwj = (text == 0x200D);
@@ -48,12 +48,13 @@
          const bool is_combining = (text && !text_width);
          const bool is_low_surrogate = PDC_IS_LOW_SURROGATE( text);
 
+
 -        if( is_combining || is_low_surrogate)
 +        if( (is_combining && !is_zwj && !is_variation_selector && !is_keycap_joiner && is_regional_indicator) || is_low_surrogate)
          {
              chtype prev_char;
 
-@@ -546,13 +578,21 @@
+@@ -561,13 +593,21 @@
                  x--;
              else
              {

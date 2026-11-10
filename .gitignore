@@ -17,4 +17,4 @@ build/
 build/nano
 pdcurses/
 PDCursesMOD/
-gnulib/
+build/nano/gnulib
