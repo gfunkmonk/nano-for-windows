@@ -31,14 +31,10 @@ diff -ruN a/src/global.c b/src/global.c
  	add_to_funcs(chop_previous_word, MMAIN,
  			/* TRANSLATORS: The next two strings refer to deleting words. */
  			N_("Chop Left"), WHENHELP(chopwordleft_gist), TOGETHER);
-@@ -1488,6 +1491,7 @@
- 	add_to_sclist(MMAIN, "M-D", 0, count_lines_words_and_characters);
- 	add_to_sclist(MMAIN, "M-4", 0, do_set_tabsize);
- 	add_to_sclist(MMAIN, "M-5", 0, do_set_syntax);
+@@ -1448,1 +1448,2 @@
+-	add_to_sclist(MMAIN, "M-D", 0, count_lines_words_and_characters);
++	add_to_sclist(MMAIN, "M-D", 0, count_lines_words_and_characters);
 +	add_to_sclist(MMAIN, "M-2", 0, do_toggle_linenumbers);
- #else
- 	add_to_sclist(MMAIN, "M-H", 0, do_help);
- #endif
 diff -ruN a/src/prototypes.h b/src/prototypes.h
 --- a/src/prototypes.h	2026-06-07 05:48:42.203573852 -0400
 +++ b/src/prototypes.h	2026-06-07 05:52:53.523572202 -0400
