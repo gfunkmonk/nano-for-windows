@@ -662,6 +662,9 @@ jobs:
           NANOVER=$(echo "${{ needs.checks.outputs.build }}" | grep -Eo "v[0-9]+\.[0-9]+")
           BRANDING="GNU nano $NANOVER for ${{ matrix.name }} on ${{ env.PDT_PRETTY }}"
           echo "#define REVISION \"${BRANDING}\"" > src/revision.h
+          # Upstream's revision.h rule is "FORCE" and overwrites this with `git describe`
+          sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile
+          grep -q '^revision\.h:$' src/Makefile || { echo "::error::failed to pin revision.h"; exit 1; }
 
     - name: "🚀 Build for Windows ${{ matrix.pretty }}"
       run: |
