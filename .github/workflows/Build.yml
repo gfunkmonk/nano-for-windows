@@ -480,6 +480,13 @@ jobs:
         sed -i.bak 's/waddnwstr(window, \&widechar, 1);/waddnwstr(window, \&widechar, wcwidth(widechar));/' src/winio.c
         _diff
 
+        # Upstream's revision.h rule is FORCE'd and overwrites our REVISION with `git describe`.
+        # Pin it in the sources (not the generated Makefile: patch 0002 touches Makefile.am,
+        # which makes make regenerate src/Makefile and discard edits to it).
+        sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile.am
+        sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile.in
+        grep -q '^revision\.h:$' src/Makefile.am src/Makefile.in || { echo "::error::failed to pin revision.h"; exit 1; }
+
         ####                               ####
         #### PDCursesMod especific patches ####
         ####                               ####
@@ -581,6 +588,12 @@ jobs:
         cd ..
         sed -i.bak 's/ GNU nano from git,//' src/nano.c
         sed -i.bak 's|Compiled options|Project info at https://github.com/gfunkmonk/nano-for-windows\\n Using '"${CURSES}"'\\n &|' src/nano.c
+        # Upstream's revision.h rule is FORCE'd and overwrites our REVISION with `git describe`.
+        # Pin it in the sources (not the generated Makefile: patch 0002 touches Makefile.am,
+        # which makes make regenerate src/Makefile and discard edits to it).
+        sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile.am
+        sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile.in
+        grep -q '^revision\.h:$' src/Makefile.am src/Makefile.in || { echo "::error::failed to pin revision.h"; exit 1; }
         _diff
 
     - name: 🚩 Set PDTerm Flags
@@ -662,9 +675,6 @@ jobs:
           NANOVER=$(echo "${{ needs.checks.outputs.build }}" | grep -Eo "v[0-9]+\.[0-9]+")
           BRANDING="GNU nano $NANOVER for ${{ matrix.name }} on ${{ env.PDT_PRETTY }}"
           echo "#define REVISION \"${BRANDING}\"" > src/revision.h
-          # Upstream's revision.h rule is "FORCE" and overwrites this with `git describe`
-          sed -i 's/^revision\.h: FORCE/revision.h:/' src/Makefile
-          grep -q '^revision\.h:$' src/Makefile || { echo "::error::failed to pin revision.h"; exit 1; }
 
     - name: "🚀 Build for Windows ${{ matrix.pretty }}"
       run: |
