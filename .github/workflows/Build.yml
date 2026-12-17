@@ -661,7 +661,7 @@ jobs:
           #BRANDING="GNU nano for Windows ${{ matrix.pretty }}, ${{ needs.checks.outputs.build }} $(TZ=UTC date +'%Y.%m.%d')"
           NANOVER=$(echo "${{ needs.checks.outputs.build }}" | grep -Eo "v[0-9]+\.[0-9]+")
           BRANDING="GNU nano $NANOVER for ${{ matrix.name }} on $PDT_PRETTY"
-          echo "#define REVISION \"${BRANDING}\"" > src/revision.h
+          echo '#define REVISION "${BRANDING}"' > src/revision.h
 
     - name: "🚀 Build for Windows ${{ matrix.pretty }}"
       run: |

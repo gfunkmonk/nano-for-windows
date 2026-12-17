@@ -216,9 +216,11 @@ EOF
 
     NANOVER=$(grep -m1 "PACKAGE_VERSION =" Makefile | cut -d'=' -f2 | xargs)
     if [[ "$PDTERM_RELEASE" == "1" ]]; then
-        echo "#define REVISION \"GNU nano $NANOVER for $NAME on $PDT_PRETTY\"" > src/revision.h
+        #echo "#define REVISION \"GNU nano $NANOVER for $NAME on $PDT_PRETTY\"" > src/revision.h
+	echo '#define REVISION "GNU nano $NANOVER for $NAME on $PDT_PRETTY"' > src/revision.h
     else
-        echo "#define REVISION \"GNU nano $NANOVER for $NAME\"" > src/revision.h
+        #echo "#define REVISION \"GNU nano $NANOVER for $NAME\"" > src/revision.h
+        echo '#define REVISION \"GNU nano $NANOVER for $NAME"' > src/revision.h
     fi
 
     make -j$(nproc) && make install
