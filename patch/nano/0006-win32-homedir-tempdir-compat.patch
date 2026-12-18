@@ -13,7 +13,7 @@ diff --git a/src/files.c b/src/files.c
 index 4f1b46c..cb4cde7 100644
 --- a/src/files.c
 +++ b/src/files.c
-@@ -1420,7 +1420,7 @@ char *check_writable_directory(const char *path)
+@@ -1402,7 +1402,7 @@ char *check_writable_directory(const char *path)
   * file stream opened in read-write mode.  On error, return NULL. */
  char *safe_tempfile(FILE **stream)
  {
@@ -22,7 +22,7 @@ index 4f1b46c..cb4cde7 100644
  	char *tempdir = NULL;
  	char *tempfile_name;
  	char *extension;
-@@ -1435,7 +1435,7 @@ char *safe_tempfile(FILE **stream)
+@@ -1417,7 +1417,7 @@ char *safe_tempfile(FILE **stream)
  		tempdir = check_writable_directory(P_tmpdir);
  
  	if (tempdir == NULL)

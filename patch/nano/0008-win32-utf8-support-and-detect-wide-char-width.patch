@@ -53,7 +53,7 @@ diff --git a/src/nano.c b/src/nano.c
 index 6fc3e20..c11048e 100644
 --- a/src/nano.c
 +++ b/src/nano.c
-@@ -1856,7 +1856,7 @@ int main(int argc, char **argv)
+@@ -1848,7 +1848,7 @@ int main(int argc, char **argv)
  #ifdef ENABLE_UTF8
  	/* If setting the locale is successful and it uses UTF-8, we will
  	 * need to use the multibyte functions for text processing. */
@@ -74,7 +74,7 @@ index 9a2ae42..7967390 100644
  
  #include <ctype.h>
  #ifdef __linux__
-@@ -1895,7 +1896,7 @@ char *display_string(const char *text, size_t column, size_t span,
+@@ -1897,7 +1898,7 @@ char *display_string(const char *text, size_t column, size_t span,
  		}
  
  		/* Determine whether the character takes zero, one, or two columns. */

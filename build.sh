@@ -163,6 +163,8 @@ patch_nano "$PURPLE"
 patch_curses "common" "$BROWN"
 patch_curses "$PDTERM" "$YELLOW"
 
+patch_gnulib "$COOLGRAY"
+
 sed_patches "$NEONRED" "$GREEN"
 
 # --- Build Binaries ---

@@ -103,6 +103,20 @@ patch_curses() {
     fi
 }
 
+patch_gnulib() {
+    local color=$1
+
+    # Patch Nano
+    if [ -d "$BASE_DIR/patch/gnulib" ]; then
+        echo -e "${BWHITE}\033[0;100m Patches for gnulib${NC}"
+        while IFS= read -r p; do
+            [ -n "$p" ] || continue
+            echo -e "$color Applying $(basename "$p") to gnulib${NC}"
+            patch -p1 < "$p" || exit 1
+        done < <(find "$BASE_DIR/patch/gnulib" -maxdepth 1 -type f -name '*.patch' | sort -V)
+    fi
+}
+
 sed_patches() {
     local color1=$1
     local color2=$2

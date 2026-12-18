@@ -15,7 +15,7 @@ diff --git a/src/files.c b/src/files.c
 index 8ad023f..4f1b46c 100644
 --- a/src/files.c
 +++ b/src/files.c
-@@ -1393,6 +1393,8 @@ char *get_full_path(const char *origpath)
+@@ -1375,6 +1375,8 @@ char *get_full_path(const char *origpath)
  
  	free(untilded);
  
@@ -24,7 +24,7 @@ index 8ad023f..4f1b46c 100644
  	return target;
  }
  
-@@ -1435,6 +1437,7 @@ char *safe_tempfile(FILE **stream)
+@@ -1418,6 +1420,7 @@ char *safe_tempfile(FILE **stream)
  		tempdir = copy_of("/tmp/");
  
  	extension = strrchr(openfile->filename, '.');
@@ -32,7 +32,7 @@ index 8ad023f..4f1b46c 100644
  
  	if (!extension || strchr(extension, '/'))
  		extension = openfile->filename + strlen(openfile->filename);
-@@ -1575,7 +1578,7 @@ bool make_backup_of(char *realname, struct stat fileinfo)
+@@ -1558,7 +1561,7 @@ bool make_backup_of(char *realname, struct stat fileinfo)
  		 * just use the file-name portion of the given path. */
  		if (thename) {
  			for (int i = 0; thename[i] != '\0'; i++)
@@ -40,10 +40,10 @@ index 8ad023f..4f1b46c 100644
 +				if (strchr("<>:\"/\\|?*", thename[i]))
  					thename[i] = '!';
  		} else
- 			thename = copy_of(tail(realname));
-@@ -2334,6 +2337,8 @@ char *expand_leading_tilde(const char *path)
+ 			thename = copy_of(tail(filename));
+@@ -2343,6 +2346,8 @@ char *expand_leading_tilde(const char *path)
  
- 	free(tilded);
+ 	free(thepath);
  
 +	normalize_slashes(retval);
 +
@@ -54,7 +54,7 @@ diff --git a/src/history.c b/src/history.c
 index 9160e39..8914046 100644
 --- a/src/history.c
 +++ b/src/history.c
-@@ -413,6 +413,7 @@ void load_positions_register(void)
+@@ -415,6 +415,7 @@ void load_positions_register(void)
  
  	/* Read and parse each line, and store the extracted data. */
  	while (count++ < 200 && (length = getline(&phrase, &dummy, registry)) > 1) {
@@ -66,7 +66,7 @@ diff --git a/src/prototypes.h b/src/prototypes.h
 index 18cd3eb..f09a1c3 100644
 --- a/src/prototypes.h
 +++ b/src/prototypes.h
-@@ -556,6 +556,7 @@ void complete_a_word(void);
+@@ -561,6 +561,7 @@ void complete_a_word(void);
  /* All functions in utils.c. */
  void get_homedir(void);
  const char *tail(const char *path);

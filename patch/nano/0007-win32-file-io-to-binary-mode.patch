@@ -12,7 +12,7 @@ diff --git a/src/nano.c b/src/nano.c
 index 59f2074..2288494 100644
 --- a/src/nano.c
 +++ b/src/nano.c
-@@ -1830,6 +1830,11 @@ int main(int argc, char **argv)
+@@ -1823,6 +1823,11 @@ int main(int argc, char **argv)
  		{NULL, 0, NULL, 0}
  	};
  

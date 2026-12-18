@@ -12,7 +12,7 @@ diff --git a/src/text.c b/src/text.c
 index 3180c36..094a741 100644
 --- a/src/text.c
 +++ b/src/text.c
-@@ -2228,6 +2228,172 @@ void treat(char *tempfile_name, char *theprogram, bool spelling)
+@@ -2238,6 +2238,172 @@ void treat(char *tempfile_name, char *theprogram, bool spelling)
  		statusline(REMARK, _("Finished checking spelling"));
  	else
  		statusline(REMARK, _("Buffer has been processed"));
@@ -185,7 +185,7 @@ index 3180c36..094a741 100644
  #endif
  }
  #endif /* ENABLE_SPELLER || ENABLE_FORMATTER */
-@@ -2571,8 +2737,11 @@ void do_spell(void)
+@@ -2577,8 +2743,11 @@ void do_spell(void)
  
  	if (alt_speller && *alt_speller)
  		treat(temp_name, alt_speller, TRUE);

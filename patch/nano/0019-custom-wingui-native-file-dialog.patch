@@ -74,9 +74,9 @@
  #include <errno.h>
  #include <fcntl.h>
  #include <libgen.h>
-@@ -1200,6 +1267,18 @@
+@@ -1178,6 +1245,18 @@
  
- 		present_path = mallocstrcpy(present_path, "./");
+ 		present_path = reuse_with_copy(present_path, "./");
  
 +#if defined(_WIN32) && defined(SAVE_GUI)
 +		/* For insert-file (not execute), offer the native open dialog.
@@ -93,7 +93,7 @@
  		response = do_prompt(execute ? MEXECUTE : MINSERTFILE, given,
  							execute ? &execute_history : NULL,
  							edit_refresh, msg,
-@@ -1210,6 +1289,9 @@
+@@ -1188,6 +1267,9 @@
  
  		/* If we're in multibuffer mode and the filename or command is
  		 * blank, open a new buffer instead of canceling. */
@@ -103,9 +103,9 @@
  		if (response == -1 || (response == -2 && !ISSET(NEW_BUFFER))) {
  			statusbar(_("Cancelled"));
  			break;
-@@ -2091,6 +2173,18 @@
+@@ -2071,6 +2153,18 @@
  		if ((!withprompt || (ISSET(SAVE_ON_EXIT) && exiting)) && openfile->filename[0])
- 			answer = mallocstrcpy(answer, openfile->filename);
+ 			answer = reuse_with_copy(answer, openfile->filename);
  		else
 +#if defined(_WIN32) && defined(SAVE_GUI)
 +		/* For a normal overwrite save (not append/prepend/selection),

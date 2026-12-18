@@ -72,3 +72,5 @@ patch_nano "$BLUE"
 
 patch_curses "common" "$PURPLE"
 patch_curses "$PDTERM" "$CYAN"
+
+#patch_gnulib "$HIGHLIGHTER"

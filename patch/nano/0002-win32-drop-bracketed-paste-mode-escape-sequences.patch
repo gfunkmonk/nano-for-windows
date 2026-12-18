@@ -36,7 +36,7 @@ index 129ff78..59f2074 100644
  }
  
  /* Ask ncurses for a keycode, or assign a default one. */
-@@ -2489,11 +2480,6 @@ int main(int argc, char **argv)
+@@ -2482,11 +2473,6 @@ int main(int argc, char **argv)
  	shiftaltup = get_keycode("kUP4", SHIFT_ALT_UP);
  	shiftaltdown = get_keycode("kDN4", SHIFT_ALT_DOWN);
  
@@ -52,7 +52,7 @@ diff --git a/src/winio.c b/src/winio.c
 index f0bfffe..a4e91ce 100644
 --- a/src/winio.c
 +++ b/src/winio.c
-@@ -1529,11 +1529,6 @@ char *get_verbatim_kbinput(WINDOW *frame, size_t *count)
+@@ -1528,11 +1528,6 @@ char *get_verbatim_kbinput(WINDOW *frame, size_t *count)
  	if (!ISSET(RAW_SEQUENCES))
  		keypad(frame, FALSE);
  
@@ -64,7 +64,7 @@ index f0bfffe..a4e91ce 100644
  
  	linger_after_escape = TRUE;
  
-@@ -1552,11 +1547,6 @@ char *get_verbatim_kbinput(WINDOW *frame, size_t *count)
+@@ -1551,11 +1546,6 @@ char *get_verbatim_kbinput(WINDOW *frame, size_t *count)
  
  	linger_after_escape = FALSE;
  

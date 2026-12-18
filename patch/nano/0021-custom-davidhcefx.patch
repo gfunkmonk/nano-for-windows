@@ -1,7 +1,7 @@
 diff -ruN a/doc/nano.1 nano/doc/nano.1
 --- a/doc/nano.1	2026-05-15 05:36:18.685049385 -0400
 +++ nano/doc/nano.1	2026-05-15 05:37:41.655048840 -0400
-@@ -375,6 +375,9 @@
+@@ -381,6 +381,9 @@
  .BR \-x ", " \-\-nohelp
  Don't show the two help lines at the bottom of the screen.
  .TP
@@ -14,7 +14,7 @@ diff -ruN a/doc/nano.1 nano/doc/nano.1
 diff -ruN a/doc/nanorc.5 nano/doc/nanorc.5
 --- a/doc/nanorc.5	2026-05-15 05:36:18.685049385 -0400
 +++ nano/doc/nanorc.5	2026-05-15 05:38:42.335048441 -0400
-@@ -258,6 +258,9 @@
+@@ -282,6 +282,9 @@
  Don't automatically add a newline when a text does not end with one.
  (This can cause you to save non-POSIX text files.)
  .TP
@@ -24,7 +24,7 @@ diff -ruN a/doc/nanorc.5 nano/doc/nanorc.5
  .B set nowrap
  Deprecated option since it has become the default setting.
  When needed, use \fB\%unset \%breaklonglines\fR instead.
-@@ -743,6 +746,12 @@
+@@ -767,6 +770,12 @@
  Counts and reports on the status bar the number of lines, words,
  and characters in the current buffer (or in the marked region).
  .TP
@@ -40,7 +40,7 @@ diff -ruN a/doc/nanorc.5 nano/doc/nanorc.5
 diff -ruN a/src/definitions.h b/src/definitions.h
 --- a/src/definitions.h	2026-05-15 05:36:18.685049385 -0400
 +++ b/src/definitions.h	2026-05-15 05:39:44.455048033 -0400
-@@ -316,6 +316,7 @@
+@@ -314,6 +314,7 @@
  	PROMPT_BAR,
  	STATUS_BAR,
  	ERROR_MESSAGE,
@@ -51,7 +51,7 @@ diff -ruN a/src/definitions.h b/src/definitions.h
 diff -ruN a/src/global.c b/src/global.c
 --- a/src/global.c	2026-05-15 05:36:18.685049385 -0400
 +++ b/src/global.c	2026-05-15 05:43:11.965046671 -0400
-@@ -701,6 +701,8 @@
+@@ -802,6 +802,8 @@
  	const char *wordcount_gist =
  		N_("Count the number of lines, words, and characters");
  	const char *suspend_gist = N_("Suspend the editor (return to the shell)");
@@ -60,7 +60,7 @@ diff -ruN a/src/global.c b/src/global.c
  #endif
  	const char *refresh_gist = N_("Refresh (redraw) the current screen");
  #ifdef ENABLE_WORDCOMPLETION
-@@ -1061,6 +1063,10 @@
+@@ -1154,6 +1156,10 @@
  			N_("Delete"), WHENHELP(delete_gist), BLANKAFTER);
  
  #ifndef NANO_TINY
@@ -71,7 +71,7 @@ diff -ruN a/src/global.c b/src/global.c
  	add_to_funcs(chop_previous_word, MMAIN,
  			/* TRANSLATORS: The next two strings refer to deleting words. */
  			N_("Chop Left"), WHENHELP(chopwordleft_gist), TOGETHER);
-@@ -1448,1 +1448,3 @@
+@@ -1468,1 +1474,3 @@
 -	add_to_sclist(MMAIN, "M-D", 0, count_lines_words_and_characters);
 +	add_to_sclist(MMAIN, "M-D", 0, count_lines_words_and_characters);
 +	add_to_sclist(MMAIN, "M-4", 0, do_set_tabsize);
@@ -87,7 +87,7 @@ diff -ruN a/src/nano.c b/src/nano.c
  #ifndef NANO_TINY
  	print_opt("-y", "--afterends", N_("Make Ctrl+Right stop at word ends"));
  #endif
-@@ -1837,6 +1838,7 @@
+@@ -1829,6 +1830,7 @@
  #ifdef HAVE_LIBMAGIC
  		{"magic", 0, NULL, '!'},
  #endif
@@ -95,7 +95,7 @@ diff -ruN a/src/nano.c b/src/nano.c
  		{NULL, 0, NULL, 0}
  	};
  
-@@ -2140,6 +2142,9 @@
+@@ -2132,6 +2134,9 @@
  			case 0xCC:
  				SET(WHITESPACE_DISPLAY);
  				break;
@@ -108,7 +108,7 @@ diff -ruN a/src/nano.c b/src/nano.c
 diff -ruN a/src/prototypes.h b/src/prototypes.h
 --- a/src/prototypes.h	2026-05-15 05:36:18.685049385 -0400
 +++ b/src/prototypes.h	2026-05-15 05:46:09.685045504 -0400
-@@ -547,6 +547,8 @@
+@@ -552,6 +552,8 @@
  #endif
  #ifndef NANO_TINY
  void count_lines_words_and_characters(void);
@@ -120,7 +120,7 @@ diff -ruN a/src/prototypes.h b/src/prototypes.h
 diff -ruN a/src/rcfile.c b/src/rcfile.c
 --- a/src/rcfile.c	2026-05-15 05:36:18.685049385 -0400
 +++ b/src/rcfile.c	2026-05-15 05:48:07.105044733 -0400
-@@ -69,6 +69,7 @@
+@@ -123,6 +123,7 @@
  #endif
  	{"nohelp", NO_HELP},
  	{"nonewlines", NO_NEWLINES},
@@ -128,7 +128,7 @@ diff -ruN a/src/rcfile.c b/src/rcfile.c
  #ifdef ENABLE_WRAPPING
  	{"nowrap", NO_WRAP},  /* Deprecated; remove in 2027. */
  #endif
-@@ -310,6 +311,8 @@
+@@ -362,6 +363,8 @@
  		s->func = do_find_bracket;
  	else if (!strcmp(input, "wordcount"))
  		s->func = count_lines_words_and_characters;
@@ -137,7 +137,7 @@ diff -ruN a/src/rcfile.c b/src/rcfile.c
  	else if (!strcmp(input, "recordmacro"))
  		s->func = record_macro;
  	else if (!strcmp(input, "runmacro"))
-@@ -320,6 +323,8 @@
+@@ -372,6 +375,8 @@
  		s->func = to_prev_anchor;
  	else if (!strcmp(input, "nextanchor"))
  		s->func = to_next_anchor;
@@ -167,7 +167,7 @@ diff -ruN a/src/search.c b/src/search.c
 diff -ruN a/src/text.c b/src/text.c
 --- a/src/text.c	2026-05-15 05:36:18.685049385 -0400
 +++ b/src/text.c	2026-05-15 05:51:34.575043370 -0400
-@@ -3219,6 +3219,66 @@
+@@ -3217,6 +3217,66 @@
  						words, P_("word", "words", words),
  						chars, P_("character", "characters", chars));
  }
